@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { data } from "./data";
+import "./style.css";
 
 
 
@@ -19,21 +20,22 @@ export default function Accordion() {
         <div className="accordian">
             {
                 data && data.length > 0 ? (data.map((dataItem) => (
-                    <div onClick = {()=>handleSingleSelection(dataItem.id)} className="title">
-                        <h3>{dataItem.question}</h3>
-                        <span> + </span>
+                    <div className="item">
+                        <div onClick = {()=>handleSingleSelection(dataItem.id)} className="title">
+                            <h3>{dataItem.question}</h3>
+                            <span> + </span>
 
-                        <div>
-                            {
-                                selected === dataItem.id ? (
-                                    <div className="content">
-                                        <p>{dataItem.answer}</p>        
-                                    </div>
-                                ) : null
-                            }
+                            <div>
+                                {
+                                    selected === dataItem.id ? (
+                                        <div className="content">
+                                            <p>{dataItem.answer}</p>        
+                                        </div>
+                                    ) : null
+                                }
+                            </div>
                         </div>
                     </div>
-
                 ))
             ) : (
                 <p>No data found</p>
